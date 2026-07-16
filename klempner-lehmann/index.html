@@ -26,7 +26,7 @@
         :root { --bg: #09090b; --accent: #38bdf8; --card: rgba(30, 41, 59, 0.6); --text: #f8fafc; --text-muted: #94a3b8; --glass: rgba(255, 255, 255, 0.05); }
         * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
         body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
-        h1, h2, h3, .logo { font-family: 'Outfit', sans-serif; }
+        h1, h2, h3, h4, .logo { font-family: 'Outfit', sans-serif; }
         
         @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -45,10 +45,10 @@
         h1 { font-size: clamp(3rem, 6vw, 5rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; color: #ffffff; text-shadow: 0 4px 30px rgba(0,0,0,0.8); letter-spacing: -1px; }
         .subtitle { font-size: 1.25rem; color: #e2e8f0; margin-bottom: 2.5rem; max-width: 600px; font-weight: 300; }
         
-        .btn { display: inline-block; padding: 1rem 2.5rem; background: linear-gradient(90deg, #38bdf8, #0ea5e9, #38bdf8); background-size: 200% auto; color: #000; text-decoration: none; border-radius: 50px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 10px 20px -10px var(--accent); }
+        .btn { display: inline-block; padding: 1rem 2.5rem; background: linear-gradient(90deg, #38bdf8, #0ea5e9, #38bdf8); background-size: 200% auto; color: #000; text-decoration: none; border-radius: 50px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 10px 20px -10px var(--accent); border: none; font-family: 'Inter', sans-serif; }
         .btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 30px -10px var(--accent); animation: shimmer 2s linear infinite; }
         
-        .services { padding: 8rem 5%; background: var(--bg); position: relative; }
+        section { padding: 8rem 5%; position: relative; }
         .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 4rem; text-align: center; opacity: 0; animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-timeline: view(); animation-range: entry 10% cover 30%; }
         
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
@@ -56,8 +56,24 @@
         .card:hover { transform: translateY(-15px); border-color: rgba(56, 189, 248, 0.3); background: rgba(255,255,255,0.08); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5); }
         .card h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--accent); }
         .card p { color: var(--text-muted); font-size: 1.05rem; }
+        .card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
         
-        .contact { padding: 8rem 5%; background: linear-gradient(to bottom, var(--bg), #000); text-align: center; }
+        .about-container { display: flex; flex-wrap: wrap; gap: 4rem; align-items: center; opacity: 0; animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+        .about-text { flex: 1; min-width: 300px; }
+        .about-text p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.8; }
+        .check-list { list-style: none; }
+        .check-list li { margin-bottom: 1rem; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; color: #e2e8f0; }
+        .check-list li::before { content: '✓'; color: var(--accent); font-weight: bold; }
+        .about-image { flex: 1; min-width: 300px; height: 400px; border-radius: 24px; background: linear-gradient(45deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8)); border: 1px solid var(--glass); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-style: italic; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        
+        .why-us { background: linear-gradient(180deg, var(--bg), #111827); }
+        
+        .testimonials { background: var(--bg); }
+        .testimonial-card .stars { color: #fbbf24; font-size: 1.2rem; margin-bottom: 1rem; }
+        .testimonial-card p { font-style: italic; margin-bottom: 1.5rem; color: #e2e8f0; }
+        .testimonial-card .author { font-weight: 600; color: var(--accent); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .contact { background: linear-gradient(to bottom, #111827, #000); text-align: center; }
         .contact-box { background: var(--card); backdrop-filter: blur(10px); max-width: 800px; margin: 0 auto; padding: 4rem 2rem; border-radius: 24px; border: 1px solid var(--glass); transition: transform 0.3s ease; opacity: 0; animation: fadeUp 1s ease forwards; animation-timeline: view(); animation-range: entry 10% cover 40%; }
         .contact-box:hover { transform: scale(1.01); border-color: rgba(255,255,255,0.1); }
         .contact-box h2 { margin-bottom: 2rem; }
@@ -70,8 +86,15 @@
         .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); }
         .contact-form button { cursor: pointer; align-self: flex-start; margin-top: 1rem; }
         
-        footer { padding: 2rem 5%; text-align: center; color: var(--text-muted); border-top: 1px solid var(--glass); background: #000; font-size: 0.9rem; }
-        @media (max-width: 768px) { .nav-links { display: none; } .hero-content { text-align: center; margin: 5rem auto 0; } h1 { font-size: 2.8rem; } }
+        footer { background: #000; padding: 4rem 5% 2rem; border-top: 1px solid var(--glass); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 3rem; }
+        .footer-col h4 { font-size: 1.2rem; margin-bottom: 1.5rem; color: #fff; }
+        .footer-col p, .footer-col a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; margin-bottom: 0.8rem; display: block; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--accent); }
+        .footer-col .logo { margin-bottom: 1rem; display: inline-block; }
+        .footer-bottom { text-align: center; color: #64748b; font-size: 0.85rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
+        
+        @media (max-width: 768px) { .nav-links { display: none; } .hero-content { text-align: center; margin: 5rem auto 0; } h1 { font-size: 2.8rem; } .about-container { flex-direction: column; } }
     </style>
 </head>
 <body>
@@ -79,6 +102,8 @@
         <div class="logo">Klempnermeister Torsten Lehmann<span>.</span></div>
         <div class="nav-links">
             <a href="#leistungen">Leistungen</a>
+            <a href="#ueber-uns">Über uns</a>
+            <a href="#kundenstimmen">Referenzen</a>
             <a href="#kontakt">Kontakt</a>
         </div>
     </nav>
@@ -89,6 +114,7 @@
             <a href="#kontakt" class="btn">Jetzt anfragen</a>
         </div>
     </header>
+    
     <section id="leistungen" class="services">
         <h2 class="section-title">Unsere Leistungen</h2>
         <div class="grid">
@@ -106,6 +132,61 @@
             </div>
         </div>
     </section>
+
+    <section id="ueber-uns" class="about">
+        <div class="about-container">
+            <div class="about-text">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 2rem;">Tradition trifft Moderne.</h2>
+                <p>Seit vielen Jahren stehen wir in Dresden und Umgebung für höchste Handwerksqualität und absolute Zuverlässigkeit. Unser Team aus erfahrenen Fachkräften liebt, was es tut. Wir beraten Sie transparent, arbeiten sauber und hinterlassen jede Baustelle genau so, wie wir sie vorgefunden haben – nur schöner.</p>
+                <ul class="check-list">
+                    <li>Persönliche Beratung vor Ort</li>
+                    <li>Termintreue und absolute Verlässlichkeit</li>
+                    <li>Hochwertige Materialien und saubere Arbeit</li>
+                </ul>
+            </div>
+            <div class="about-image">
+                <div>[Platzhalter: Ihr lokales Team-Foto]</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us">
+        <h2 class="section-title">Warum wir?</h2>
+        <div class="grid">
+            <div class="card" style="animation-delay: 0.1s">
+                <div class="icon">⏱️</div>
+                <h3>Pünktlichkeit</h3>
+                <p>Wir halten uns an Absprachen. Ihr Projekt wird zum vereinbarten Termin fertiggestellt – ohne Wenn und Aber.</p>
+            </div>
+            <div class="card" style="animation-delay: 0.2s">
+                <div class="icon">💎</div>
+                <h3>Meisterqualität</h3>
+                <p>Jeder Handgriff sitzt. Wir liefern Ihnen erstklassige Ergebnisse, an denen Sie lange Freude haben werden.</p>
+            </div>
+            <div class="card" style="animation-delay: 0.3s">
+                <div class="icon">💶</div>
+                <h3>Faire Preise</h3>
+                <p>Keine versteckten Kosten. Wir bieten transparente Angebote, auf die Sie sich bei der Planung verlassen können.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="kundenstimmen" class="testimonials">
+        <h2 class="section-title">Das sagen unsere Kunden</h2>
+        <div class="grid">
+            <div class="card testimonial-card" style="animation-delay: 0.1s">
+                <div class="stars">★★★★★</div>
+                <p>"Absolut empfehlenswert! Die Arbeiten wurden extrem sauber, schnell und genau nach unseren Wünschen ausgeführt. Wir sind begeistert."</p>
+                <div class="author">- Familie S. aus Dresden</div>
+            </div>
+            <div class="card testimonial-card" style="animation-delay: 0.2s">
+                <div class="stars">★★★★★</div>
+                <p>"Tolles Team, faire Preise und ein wunderschönes Endergebnis. Beim nächsten Projekt auf jeden Fall wieder Klempnermeister Torsten Lehmann!"</p>
+                <div class="author">- Markus T.</div>
+            </div>
+        </div>
+    </section>
+
     <section id="kontakt" class="contact">
         <div class="contact-box">
             <h2 class="section-title" style="margin-bottom: 2rem;">Lassen Sie uns sprechen.</h2>
@@ -121,8 +202,32 @@
             </form>
         </div>
     </section>
+
     <footer>
-        <p>&copy; 2026 Klempnermeister Torsten Lehmann. Alle Rechte vorbehalten. | Ein Entwurf zur Vorschau.</p>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo">Klempnermeister Torsten Lehmann<span>.</span></div>
+                <p>🔧 Premium Handwerk in Dresden.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <p>Dresden</p>
+                <p><a href="mailto:klempner-lehmann@web.de">klempner-lehmann@web.de</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Öffnungszeiten</h4>
+                <p>Mo - Fr: 08:00 - 17:00 Uhr</p>
+                <p>Sa - So: Geschlossen</p>
+            </div>
+            <div class="footer-col">
+                <h4>Rechtliches</h4>
+                <p><a href="#">Impressum</a></p>
+                <p><a href="#">Datenschutz</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Klempnermeister Torsten Lehmann. Alle Rechte vorbehalten. | Ein Entwurf zur Vorschau.</p>
+        </div>
     </footer>
 </body>
 </html>
